@@ -1,0 +1,64 @@
+[
+  {
+    "product": {
+      "id": 1001,
+      "name": "Linen Shirt",
+      "price": 39.9,
+      "stock": 12,
+      "stock_unlimited": false,
+      "sku": "LINEN-001",
+      "status": "available",
+      "variants": [],
+      "currency": "USD"
+    }
+  },
+  {
+    "product": {
+      "id": 1002,
+      "name": "Gift Wrapping",
+      "price": 5.0,
+      "stock": 0,
+      "stock_unlimited": true,
+      "sku": "WRAP-001",
+      "status": "available",
+      "variants": [],
+      "currency": "USD"
+    }
+  },
+  {
+    "product": {
+      "id": 1003,
+      "name": "Canvas Sneakers",
+      "price": 59.0,
+      "stock": 4,
+      "stock_unlimited": false,
+      "sku": "",
+      "status": "not-available",
+      "variants": [
+        {
+          "id": 2001,
+          "position": 1,
+          "price": 59.0,
+          "sku": "SNEAKER-40",
+          "stock": 4,
+          "stock_unlimited": false,
+          "options": [
+            { "product_option_id": 301, "product_option_value_id": 401, "option_type": "option", "name": "Size", "value": "40" }
+          ]
+        },
+        {
+          "id": 2002,
+          "position": 2,
+          "price": 59.0,
+          "sku": "SNEAKER-41",
+          "stock": 0,
+          "stock_unlimited": false,
+          "options": [
+            { "product_option_id": 301, "product_option_value_id": 402, "option_type": "option", "name": "Size", "value": "41" }
+          ]
+        }
+      ],
+      "currency": "USD"
+    }
+  }
+]

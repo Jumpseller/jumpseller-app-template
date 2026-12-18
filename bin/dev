@@ -1,0 +1,20 @@
+#!/usr/bin/env sh
+set -e
+cd "$(dirname "$0")/.."
+
+if [ ! -f .env ]; then
+  echo "No .env file yet. Run bin/setup first."
+  exit 1
+fi
+
+if ! grep -Eq '^APP_URL=["'"'"']?https://' .env; then
+  echo "APP_URL in .env must be your https:// ngrok domain. Run bin/setup again."
+  exit 1
+fi
+
+if ! command -v ngrok >/dev/null 2>&1; then
+  echo "ngrok is not installed. See https://ngrok.com/download, then run bin/setup again."
+  exit 1
+fi
+
+exec bundle exec foreman start -f Procfile.dev "$@"

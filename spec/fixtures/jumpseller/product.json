@@ -1,0 +1,44 @@
+{
+  "product": {
+    "id": 1001,
+    "name": "Linen Shirt",
+    "page_title": "Linen Shirt",
+    "description": "<p>A light shirt for warm days.</p>",
+    "type": "physical",
+    "price": 39.9,
+    "discount": 0,
+    "weight": 0.3,
+    "stock": 12,
+    "stock_unlimited": false,
+    "stock_threshold": 2,
+    "stock_notification": true,
+    "back_in_stock_enabled": false,
+    "cost_per_item": 15.0,
+    "compare_at_price": null,
+    "sku": "LINEN-001",
+    "brand": "Demo Brand",
+    "barcode": "7801234567890",
+    "google_product_category_text": "Apparel & Accessories > Clothing > Shirts & Tops",
+    "quotable": false,
+    "featured": true,
+    "reviews_enabled": true,
+    "status": "available",
+    "created_at": "2026-11-02T14:21:07.000Z",
+    "updated_at": "2026-12-10T09:45:31.000Z",
+    "package_format": "box",
+    "length": 30,
+    "width": 20,
+    "height": 3,
+    "diameter": 0,
+    "permalink": "linen-shirt",
+    "categories": [
+      { "id": 501, "name": "Shirts", "description": null, "parent_id": null }
+    ],
+    "images": [
+      { "id": 9001, "position": 1, "url": "https://images.jumpseller.com/store/demostore/9001/linen-shirt.jpg" }
+    ],
+    "variants": [],
+    "fields": [],
+    "currency": "USD"
+  }
+}

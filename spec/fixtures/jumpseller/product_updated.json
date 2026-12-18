@@ -1,0 +1,9 @@
+{
+  "product": {
+    "id": 1001,
+    "name": "Blue T-Shirt",
+    "price": 12990.0,
+    "stock": 15,
+    "status": "available"
+  }
+}

@@ -1,0 +1,149 @@
+#!/usr/bin/env ruby
+require "fileutils"
+require "io/console"
+require "securerandom"
+require "uri"
+
+APP_ROOT = File.expand_path("..", __dir__)
+ENV_FILE = File.join(APP_ROOT, ".env")
+ENV_EXAMPLE = File.join(APP_ROOT, ".env.example")
+MIN_NODE = Gem::Version.new("22.12.0")
+INTERACTIVE = $stdin.tty? && !ARGV.include?("--no-wizard")
+
+def say(message = "")
+  puts message
+end
+
+def step(title)
+  say "\n== #{title} =="
+end
+
+def system!(*args, env: {})
+  system(env, *args, exception: true)
+end
+
+def read_env
+  return {} unless File.exist?(ENV_FILE)
+
+  File.readlines(ENV_FILE, chomp: true).each_with_object({}) do |line, values|
+    next if line.strip.empty? || line.lstrip.start_with?("#")
+
+    key, value = line.split("=", 2)
+    values[key.strip] = value.to_s.strip.delete_prefix('"').delete_suffix('"').delete_prefix("'").delete_suffix("'")
+  end
+end
+
+def write_env(key, value)
+  lines = File.readlines(ENV_FILE, chomp: true)
+  index = lines.index { |line| line.start_with?("#{key}=") }
+  index ? lines[index] = "#{key}=#{value}" : lines << "#{key}=#{value}"
+  File.write(ENV_FILE, lines.join("\n") + "\n")
+end
+
+def ask(key, prompt, secret: false, validate: nil, from_shell: false)
+  current = read_env[key].to_s
+  return current if !current.empty? && validate&.call(current).nil?
+
+  if current.empty? && from_shell && !ENV[key].to_s.strip.empty?
+    say "Using #{key} from your shell."
+    write_env(key, ENV[key].strip)
+    return ENV[key].strip
+  end
+
+  problem = current.empty? ? "is missing" : "is not valid: #{validate.call(current)}"
+  abort "#{key} in .env #{problem}. Fix it, or run bin/setup in a terminal." unless INTERACTIVE
+  say "#{key} in .env #{problem}" unless current.empty?
+
+  loop do
+    print "#{prompt}: "
+    input = secret ? $stdin.noecho(&:gets).tap { puts } : $stdin.gets
+    abort "\nSetup cancelled." if input.nil?
+
+    value = input.strip
+    error = validate&.call(value)
+    if value.empty?
+      say "  A value is required."
+    elsif error
+      say "  #{error}"
+    else
+      write_env(key, value)
+      return value
+    end
+  end
+end
+
+def https_url(value)
+  uri = URI.parse(value)
+  "Use the full https:// URL, for example https://my-app.ngrok-free.app" unless uri.is_a?(URI::HTTPS) && uri.host && uri.path.delete_suffix("/").empty?
+rescue URI::InvalidURIError
+  "That is not a valid URL."
+end
+
+FileUtils.chdir APP_ROOT do
+  step "Checking tools"
+  node_version = `node --version 2>/dev/null`.strip.delete_prefix("v")
+  abort "Node.js #{MIN_NODE} or newer is required (https://nodejs.org)." if node_version.empty? || Gem::Version.new(node_version) < MIN_NODE
+  say "Ruby #{RUBY_VERSION}, Node #{node_version}"
+  if system("command -v ngrok > /dev/null 2>&1")
+    say "ngrok found"
+  else
+    say "ngrok not found. Install it from https://ngrok.com/download before running bin/dev."
+  end
+
+  step "Configuring .env"
+  FileUtils.cp ENV_EXAMPLE, ENV_FILE unless File.exist?(ENV_FILE)
+  encryption_keys = %w[ACTIVE_RECORD_ENCRYPTION_PRIMARY_KEY ACTIVE_RECORD_ENCRYPTION_DETERMINISTIC_KEY ACTIVE_RECORD_ENCRYPTION_KEY_DERIVATION_SALT]
+  missing_keys = encryption_keys.select { |key| read_env[key].to_s.empty? }
+  if missing_keys.any? && File.exist?(File.join(APP_ROOT, "storage/development.sqlite3"))
+    say "Generating new encryption keys: tokens already saved in storage/development.sqlite3 can't be read anymore."
+    say "Run bin/rails db:reset afterwards, then open the app again from your Jumpseller admin."
+  end
+  missing_keys.each { |key| write_env(key, SecureRandom.alphanumeric(32)) }
+
+  ask "JUMPSELLER_NPM_TOKEN", "Read-only token for the Jumpseller UI package", secret: true, from_shell: true
+  app_url = ask("APP_URL", "Your ngrok static domain, as https://...", validate: method(:https_url)).chomp("/")
+  write_env("APP_URL", app_url)
+
+  if read_env["JUMPSELLER_APP_ID"].to_s.empty?
+    say <<~TEXT
+
+      Create your app at https://partners.jumpseller.com > Apps > Create App,
+      attach it to a store you own, and fill in these URLs:
+
+        App URL:        #{app_url}/
+        Redirect URL:   #{app_url}/auth/jumpseller/callback
+        Uninstall URL:  #{app_url}/webhooks/app_uninstalled
+
+      Optional, for the product panel example:
+
+        Product redirect URL:  #{app_url}/product_panel
+
+      Then copy the App ID and App Secret from the app page.
+
+    TEXT
+  end
+  ask "JUMPSELLER_APP_ID", "App ID"
+  ask "JUMPSELLER_APP_SECRET", "App Secret", secret: true
+
+  step "Installing Ruby gems"
+  system("bundle check > /dev/null 2>&1") || system!("bundle install")
+
+  step "Installing JavaScript packages"
+  system!("npm install --no-fund --no-audit", env: { "JUMPSELLER_NPM_TOKEN" => read_env["JUMPSELLER_NPM_TOKEN"] })
+
+  step "Preparing the database"
+  system!("bin/rails db:prepare")
+
+  step "Building JavaScript"
+  system!("npm run build")
+
+  say <<~TEXT
+
+    All set. Start everything with:
+
+      bin/dev
+
+    Then open your store admin, go to Apps, find your app and install it.
+    It opens inside the admin at #{app_url}/
+  TEXT
+end

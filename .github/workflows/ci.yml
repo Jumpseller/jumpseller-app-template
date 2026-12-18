@@ -1,0 +1,64 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [ main, master ]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  scan_ruby:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: ruby/setup-ruby@v1
+        with:
+          bundler-cache: true
+      - name: Brakeman
+        run: bin/brakeman --no-pager --exit-on-warn --exit-on-error
+      - name: Gem audit
+        run: bin/bundler-audit
+
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: ruby/setup-ruby@v1
+        with:
+          bundler-cache: true
+      - name: RuboCop
+        run: bin/rubocop -f github
+
+  test:
+    runs-on: ubuntu-latest
+    env:
+      RAILS_ENV: test
+      JUMPSELLER_NPM_TOKEN: ${{ secrets.JUMPSELLER_NPM_TOKEN }}
+    steps:
+      - uses: actions/checkout@v6
+      - uses: ruby/setup-ruby@v1
+        with:
+          bundler-cache: true
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .node-version
+          cache: npm
+      - name: Install JavaScript packages
+        if: env.JUMPSELLER_NPM_TOKEN != ''
+        run: npm ci --no-fund --no-audit
+      - name: Build JavaScript
+        if: env.JUMPSELLER_NPM_TOKEN != ''
+        run: npm run build
+      - name: Stub the JavaScript build (no UI package token, e.g. a fork)
+        if: env.JUMPSELLER_NPM_TOKEN == ''
+        run: touch app/assets/builds/application.js app/assets/builds/application.css
+      - name: Prepare database
+        run: bin/rails db:prepare
+      - name: RSpec
+        run: bundle exec rspec

@@ -1,0 +1,8 @@
+{
+  "resource_owner_id": 98765,
+  "scope": ["read_store", "read_products", "read_hooks", "write_hooks"],
+  "expires_in": 3599,
+  "application": { "uid": "test-app-id" },
+  "created_at": 1797000000,
+  "store_id": 1234
+}

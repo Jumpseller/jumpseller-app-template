@@ -1,0 +1,106 @@
+body {
+  margin: 0;
+  background: var(--background);
+  color: var(--foreground);
+  font-family: "DM Sans", sans-serif;
+}
+
+.page {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 32px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.page-header h1 {
+  margin: 0 0 4px;
+  font-family: "Albert Sans", sans-serif;
+  font-size: 24px;
+  font-weight: 600;
+}
+
+.page-header p {
+  margin: 0;
+  color: var(--muted-foreground);
+}
+
+.details {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 16px;
+  margin: 0;
+}
+
+.details dt {
+  color: var(--muted-foreground);
+  font-size: 13px;
+}
+
+.details dd {
+  margin: 2px 0 0;
+  font-weight: 500;
+}
+
+.empty {
+  margin: 0;
+  color: var(--muted-foreground);
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.app-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--border);
+  font-size: 14px;
+}
+
+.app-nav a[aria-current="page"] {
+  color: var(--foreground);
+  font-weight: 600;
+}
+
+.search-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.search-bar > input {
+  flex: 1;
+  max-width: 420px;
+}
+
+.search-bar .status-filter {
+  width: 200px;
+}
+
+.payload-box {
+  position: relative;
+}
+
+.payload {
+  margin: 0;
+  max-height: 60vh;
+  overflow: auto;
+  padding: 12px 48px 12px 12px;
+  border-radius: 8px;
+  background: var(--muted);
+  font-size: 13px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.payload-box .payload-copy {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+}

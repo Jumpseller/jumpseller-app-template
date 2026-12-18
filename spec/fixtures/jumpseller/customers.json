@@ -1,0 +1,53 @@
+[
+  {
+    "customer": {
+      "id": 301,
+      "email": "ana.perez@example.com",
+      "phone": "912345678",
+      "phone_prefix": "+56",
+      "fullname": "Ana Pérez",
+      "status": "approved",
+      "accepts_marketing": true,
+      "accepted_marketing_at": "2026-11-02T10:20:00Z",
+      "cancelled_marketing_at": null,
+      "unconfirmed_email": null,
+      "shipping_addresses": [
+        {
+          "name": "Ana",
+          "surname": "Pérez",
+          "address": "Avenida Providencia 1234",
+          "city": "Santiago",
+          "postal": "7500000",
+          "municipality": "Providencia",
+          "neighbourhood": null,
+          "region": "Región Metropolitana",
+          "region_iso": "CL-RM",
+          "country": "CL",
+          "taxid": null,
+          "default": true
+        }
+      ],
+      "billing_addresses": [],
+      "customer_categories": [],
+      "customer_additional_fields": []
+    }
+  },
+  {
+    "customer": {
+      "id": 302,
+      "email": "luis.soto@example.com",
+      "phone": null,
+      "phone_prefix": null,
+      "fullname": "Luis Soto",
+      "status": "pending",
+      "accepts_marketing": false,
+      "accepted_marketing_at": null,
+      "cancelled_marketing_at": null,
+      "unconfirmed_email": null,
+      "shipping_addresses": [],
+      "billing_addresses": [],
+      "customer_categories": [],
+      "customer_additional_fields": []
+    }
+  }
+]

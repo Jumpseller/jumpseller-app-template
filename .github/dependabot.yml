@@ -1,0 +1,29 @@
+version: 2
+registries:
+  jumpseller-ui:
+    type: npm-registry
+    url: https://gitlab.widetail.net/api/v4/groups/956/-/packages/npm/
+    token: ${{ secrets.JUMPSELLER_NPM_TOKEN }}
+updates:
+  - package-ecosystem: bundler
+    directory: "/"
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 10
+  - package-ecosystem: npm
+    directory: "/"
+    registries:
+      - jumpseller-ui
+    ignore:
+      - dependency-name: "react"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "react-dom"
+        update-types: ["version-update:semver-major"]
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 10
+  - package-ecosystem: github-actions
+    directory: "/"
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 10

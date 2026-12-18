@@ -1,0 +1,4 @@
+web: bin/rails server -p ${APP_PORT:-3000}
+jobs: bin/jobs
+js: npm run build:watch
+tunnel: ngrok http --url=${APP_URL} ${APP_PORT:-3000} --log=stdout --log-level=warn

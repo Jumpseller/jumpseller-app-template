@@ -1,0 +1,15 @@
+{
+  "store": {
+    "name": "Demo Store",
+    "code": "demostore",
+    "currency": "CLP",
+    "country": "CL",
+    "timezone": "America/Santiago",
+    "email": "owner@example.com",
+    "url": "https://demostore.jumpseller.com",
+    "subscription_plan": "plus",
+    "logo": null,
+    "weight_unit": "kg",
+    "hooks_token": null
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "js_app": {
+    "id": 7,
+    "url": "https://skeleton.example.com/storefront.js?v=0123456789ab",
+    "template": "layout",
+    "element": "body",
+    "application_id": 42
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "order": {
+    "id": 1042,
+    "created_at": "2026-12-10 14:32:05 UTC",
+    "completed_at": "2026-12-10 14:35:12 UTC",
+    "currency": "CLP",
+    "subtotal": 21832.0,
+    "tax": 4148.0,
+    "shipping_tax": 0.0,
+    "shipping": 0.0,
+    "shipping_required": true,
+    "total": 25980.0,
+    "discount": 0.0,
+    "shipping_discount": 0.0,
+    "gift_cards_discount": 0.0,
+    "fulfillment_status": "unfulfilled",
+    "shipping_method_name": "Store pickup",
+    "payment_method_name": "Bank transfer",
+    "payment_method_type": "manual",
+    "coupons": "",
+    "promotions": [],
+    "customer": {
+      "id": 301,
+      "email": "ana.perez@example.com",
+      "phone": "912345678",
+      "phone_prefix": "+56",
+      "ip": "203.0.113.24",
+      "fullname": "Ana Pérez"
+    },
+    "products": [
+      {
+        "id": 1001,
+        "variant_id": null,
+        "sku": "TSHIRT-BLUE-M",
+        "name": "Blue T-Shirt",
+        "qty": 2,
+        "price": 12990.0,
+        "tax": 2074.0,
+        "discount": 0.0,
+        "weight": 0.2,
+        "image": null,
+        "type": "physical"
+      }
+    ],
+    "status": "Paid",
+    "status_name": "Paid"
+  }
+}

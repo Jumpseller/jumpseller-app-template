@@ -1,0 +1,20 @@
+[
+  {
+    "js_app": {
+      "id": 7,
+      "url": "https://old-tunnel.ngrok-free.app/storefront.js?v=0123456789ab",
+      "template": "layout",
+      "element": "body",
+      "application_id": 42
+    }
+  },
+  {
+    "js_app": {
+      "id": 8,
+      "url": "https://skeleton.example.com/size-guide.js",
+      "template": "product",
+      "element": "body",
+      "application_id": 42
+    }
+  }
+]
